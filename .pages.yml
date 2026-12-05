@@ -19,14 +19,14 @@ content:
             type: boolean
             description: "Erst nach Freigabe einschalten"
           - name: kundenlogos_zeigen
-            label: "Kundenlogos zeigen"
+            label: "Referenzen zeigen"
             type: boolean
             description: "Erst nach Freigabe einschalten"
           - name: kundenlogos
-            label: "Welche Logos"
+            label: "Welche Referenzen (als Text)"
             type: string
             list: true
-            description: "Namen wie Red Bull, DZ Bank, Netflix, Joyn, ZDF, ITV Studios, Miss Germany, Knabe Malz, HR, BR, WDR, NDR"
+            description: "Namen werden ausgeschrieben angezeigt, keine Logos. Z. B. Red Bull, DZ Bank, Netflix, ZDF, Bayerischer Rundfunk"
           - name: bvmw_siegel_zeigen
             label: "BVMW-Siegel zeigen"
             type: boolean

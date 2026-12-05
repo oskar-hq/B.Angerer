@@ -24,7 +24,7 @@ C = json.loads((ROOT / "content/inhalte.json").read_text())
 S = C["schalter"]
 SHOW_TEAM = S["team_zeigen"]                      # Team von Marvin als eigenes Versprechen
 SHOW_CLIENT_LOGOS = S["kundenlogos_zeigen"]       # erst nach Freigabe
-CLIENT_LOGOS = S["kundenlogos"]                   # Namen wie in LOGOS unten
+CLIENT_LOGOS = S["kundenlogos"]                   # Namen, erscheinen als Wortmarke
 SHOW_BVMW_SEAL = S["bvmw_siegel_zeigen"]          # gültig mindestens bis Ende 2027
 STATS = [(k["zahl"], k["text"]) for k in C["kennzahlen"]]
 CASES = [{"titel": f["titel"], "branche": f["branche"], "ausgang": f["ausgangslage"], "vorgehen": f["vorgehen"],
@@ -49,30 +49,16 @@ CLAIM = "Strategische Unternehmensberatung für den Mittelstand"
 SYMBOLS = (ROOT / "partials/symbols.html").read_text()
 WIZARD = (ROOT / "partials/wizard.html").read_text()
 
-# ---------------------------------------------------------------- Logos
-LOGOS = {
-    "Red Bull": ("redbull.svg", 2.593, 1.45), "DZ Bank": ("dzbank.svg", 7.594, 0.62),
-    "Netflix": ("netflix.svg", 3.700, 0.8), "Joyn": ("joyn.svg", 2.375, 0.8),
-    "ZDF": ("zdf.svg", 1.711, 0.95), "ITV Studios": ("itv.svg", 1.391, 1.35),
-    "Miss Germany": ("missgermany.svg", 4.09, 0.8), "Knabe Malz": ("knabe.png", 2.665, 0.85),
-    "HR": ("hr.svg", 1.222, 1.25), "BR": ("br.svg", 1.248, 0.95), "WDR": ("wdr.svg", 3.441, 0.6), "NDR": ("ndr.svg", 1.047, 1.0),
-}
-
-
-def logo_list(names, R="{R}"):
-    out = []
-    for n in names:
-        if n in LOGOS:
-            f, ar, k = LOGOS[n]
-            u = f"{R}assets/img/logos/{f}"
-            out.append(f'<li><span class="logo" role="img" aria-label="{n}" style="-webkit-mask-image:url({u});mask-image:url({u});aspect-ratio:{ar};--k:{k}"></span></li>')
-        else:
-            out.append(f'<li><span class="logo-text">{n}</span></li>')
-    return '<ul class="logos" aria-label="Referenzen">' + "".join(out) + "</ul>"
+# ---------------------------------------------------------------- Referenzen
+# Nur als Wortmarke (ausgeschriebener Name in unserer Schrift), keine fremden Logo-Dateien.
+# Grund: Stellungnahme RA Kliewe vom 01.12.2026, Logos sind urheberrechtlich geschützt.
+def logo_list(names):
+    out = "".join(f'<li><span class="logo-text">{n}</span></li>' for n in names)
+    return f'<ul class="logos" aria-label="Referenzen">{out}</ul>'
 
 
 def client_logos(names=None):
-    """Logos aus der Arbeit von Marvins Team. Klar zugeordnet, damit kein falscher Eindruck entsteht."""
+    """Referenzen aus der Arbeit von Marvins Team, als ausgeschriebene Namen. Klar zugeordnet, damit kein falscher Eindruck entsteht."""
     names = CLIENT_LOGOS if names is None else names
     if not (SHOW_CLIENT_LOGOS and names):
         return ""
@@ -672,7 +658,7 @@ legal_page("impressum", "Impressum", f'''        <h1>Impressum</h1>
         <h2>Verbraucherstreitbeilegung und Universalschlichtungsstelle</h2>
         <p>Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil. Zuständig ist die Universalschlichtungsstelle des Zentrums für Schlichtung e.V., Straßburger Straße 8, 77694 Kehl am Rhein (<a href="https://www.verbraucher-schlichter.de" rel="noopener">https://www.verbraucher-schlichter.de</a>).</p>
         <h2>Bildnachweise</h2>
-        <p>Portrait: Bettina Angerer.{' Die gezeigten Logos sind Marken der jeweiligen Unternehmen und dienen als Referenz.' if SHOW_CLIENT_LOGOS and CLIENT_LOGOS else ''}</p>''',
+        <p>Portrait: Bettina Angerer.{' Die genannten Namen sind Marken der jeweiligen Unternehmen und dienen als Referenz.' if SHOW_CLIENT_LOGOS and CLIENT_LOGOS else ''}</p>''',
            f"Impressum von {NAME}, {ORG['street']}, {ORG['zip']} {ORG['city']}.")
 
 # Datenschutz: anwendbare Abschnitte der bisherigen Erklärung, ergänzt um den Stand der neuen Seite.

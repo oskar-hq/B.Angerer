@@ -36,7 +36,7 @@ In `content/inhalte.json` unter `schalter` sowie in den übrigen Feldern:
 | Feld | Stand | Wirkung |
 | --- | --- | --- |
 | `team_zeigen` | aus | Hero-Fassung mit Marvins Team, Leistungen mit `nur_mit_team` erscheinen |
-| `kundenlogos_zeigen` + `kundenlogos` | an, 12 Logos | Laufendes Banner „Kunden aus unserem Netzwerk“ unter dem Hero |
+| `kundenlogos_zeigen` + `kundenlogos` | an, 12 Namen | Laufendes Banner unter dem Hero. Die Namen erscheinen ausgeschrieben als Wortmarke in unserer Schrift, fremde Logos werden nicht verwendet (rechtliche Prüfung vom 01.12.2026) |
 | `bvmw_siegel_zeigen` | an | Siegel „Zertifizierte Beratung“, gilt bis mindestens Ende 2027. Aus = überall weg |
 | `kennzahlen` | 2 Werte | „Hunderte“ durch die echte Netzwerkzahl ersetzen |
 | `fallbeispiele` | leer | Abschnitt „Aus der Praxis“ erscheint erst mit Inhalt |
