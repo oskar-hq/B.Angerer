@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // Ersatzweg, falls der Versand über Web3Forms nicht klappt (keine Verbindung, Dienst gestört).
+  // Ersatzweg, falls der Versand über den Server nicht klappt (keine Verbindung, Formular-Adresse noch nicht eingerichtet).
   // Dann öffnet sich das E-Mail-Programm mit dieser Empfängeradresse.
   var CONTACT_EMAIL = 'info@bettina-angerer.de';
 
@@ -228,38 +228,23 @@
     window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
   }
 
-  // Normalfall: Anfrage geht über Web3Forms (api.web3forms.com) als E-Mail an Bettina Angerer.
-  // Der Zugangsschlüssel steht im Formular (partials/wizard.html); er ist dafür gedacht, öffentlich zu sein.
-  // Feldnamen sind die Beschriftungen, so liest sich die E-Mail ohne Übersetzung.
+  // Normalfall: Anfrage geht an die Formular-Adresse auf dem eigenen Server (action in partials/wizard.html),
+  // die sie als E-Mail an Bettina Angerer weiterleitet. Erwartete Antwort: JSON {"ok": true};
+  // bei falschen Eingaben Status 422 mit {"ok": false, "error": "Text"}. Alles andere führt zum Ersatzweg.
   function send() {
     if (sending) return;
     var d = new FormData(form);
-    if (d.get('botcheck')) { doneStep.dataset.mode = 'sent'; show(questions); return; } // Bot: so tun, als wäre es verschickt
-    var m = mailText(d);
-    var payload = {
-      access_key: d.get('access_key'),
-      subject: m.subject,
-      from_name: 'Website Angerer Consulting',
-      botcheck: '',
-      'Unternehmen': d.get('firma'),
-      'Branche': d.get('branche'),
-      'Jahresumsatz': d.get('umsatz'),
-      'Mitarbeiter': d.get('mitarbeiter'),
-      'Tätigkeitsbereich': d.get('gebiet'),
-      'Anliegen': d.get('anliegen'),
-      name: d.get('name'),
-      email: d.get('email'),
-      'Telefon': d.get('telefon') || 'nicht angegeben',
-      'Datenschutz': 'Einwilligung erteilt'
-    };
     sending = true; nextBtn.disabled = true;
     sendError.classList.remove('is-on');
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-    fetch(form.action, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) { return res.json().catch(function () { return null; }); })
-      .then(function (json) {
-        if (json && json.success) { doneStep.dataset.mode = 'sent'; track('Anfrage gesendet'); show(questions); return; }
+    fetch(form.action, { method: 'POST', body: d, headers: { 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (json) { return { status: res.status, json: json }; });
+      })
+      .then(function (r) {
+        if (r.json && r.json.ok) { doneStep.dataset.mode = 'sent'; track('Anfrage gesendet'); show(questions); return; }
+        if (r.json && r.json.error && r.status === 422) { sendError.textContent = r.json.error; sendError.classList.add('is-on'); return; }
         track('Anfrage Ersatzweg'); fallbackMail(d);
       })
       .catch(function () { track('Anfrage Ersatzweg'); fallbackMail(d); })

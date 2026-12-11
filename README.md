@@ -9,7 +9,7 @@ Statische Website für Angerer Consulting (Bettina Angerer und Marvin Angerer). 
 - `partials/` enthält wiederkehrende Teile (Symbole, Anfragefenster, Logo-Varianten).
 - `content/legal/` enthält die Rechtstexte der bisherigen Website als Quelle.
 - `assets/` enthält Styles, Skript, Schriften und Bilder. Alles liegt auf dem eigenen Server, es wird nichts von fremden Servern geladen.
-- Das Anfrageformular verschickt über Web3Forms (web3forms.com), es braucht keinen eigenen Server. Der Zugangsschlüssel steht in `partials/wizard.html`.
+- Das Anfrageformular schickt an eine Formular-Adresse auf dem eigenen Server (`action` in `partials/wizard.html`, derzeit `/api/anfrage`). Die serverseitige Lösung richtet der Hoster ein.
 - `vercel.json` enthält die 301-Weiterleitungen der alten WordPress-Seite und Sicherheits-Header. `build.py` erzeugt daraus `.htaccess` für einen Apache-Server.
 - `.github/workflows/build.yml` baut die Seiten automatisch neu, sobald `content/`, `partials/` oder `build.py` geändert werden.
 - `.pages.yml` ist die Einrichtung für das Redaktionssystem Pages CMS.
@@ -51,10 +51,10 @@ Startseite (mit allen Leistungen in kurzer Form), Über uns, Kontakt, Impressum,
 
 ## Anfrageformular
 
-1. Normalfall: Der Browser schickt die Angaben an Web3Forms (`api.web3forms.com`), Web3Forms leitet sie als E-Mail an die Adresse weiter, mit der der Zugangsschlüssel angelegt wurde. Antworten gehen direkt an die Absenderin oder den Absender.
-2. Ersatzweg: Antwortet Web3Forms nicht, öffnet sich das E-Mail-Programm mit `info@bettina-angerer.de` (`CONTACT_EMAIL` in `assets/js/main.js`), und der Text lässt sich kopieren.
+1. Normalfall: Der Browser schickt die Angaben per POST (multipart/form-data) an `/api/anfrage` auf dem eigenen Server. Der Server verschickt sie als E-Mail an `info@bettina-angerer.de` und antwortet mit JSON `{"ok": true}`. Bei falschen Eingaben Status 422 mit `{"ok": false, "error": "Text für die Besucherin"}`.
+2. Ersatzweg: Bei jeder anderen Antwort, nach 15 Sekunden ohne Antwort oder solange die Adresse noch nicht eingerichtet ist, öffnet sich das E-Mail-Programm mit `info@bettina-angerer.de` (`CONTACT_EMAIL` in `assets/js/main.js`), und der Text lässt sich kopieren.
 
-Der Zugangsschlüssel (`access_key` in `partials/wizard.html`) darf öffentlich sein. Kostenloser Tarif: 250 Anfragen im Monat.
+Felder: `umsatz`, `mitarbeiter`, `gebiet`, `branche`, `anliegen`, `firma`, `name`, `email` (Pflicht), `telefon` (optional), `datenschutz` (Wert `ja`), `website` (unsichtbares Fangfeld für Bots: ist es gefüllt, nichts senden, aber `{"ok": true}` antworten).
 
 ## Auf einen eigenen Hoster übertragen
 

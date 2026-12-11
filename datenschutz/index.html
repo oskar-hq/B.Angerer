@@ -144,8 +144,8 @@
         <p>Derzeit wird kein Werkzeug zur Webanalyse eingesetzt. <span class="placeholder">{{Falls ein Analysewerkzeug eingeführt wird: Anbieter, Zweck, Rechtsgrundlage, Speicherdauer und Widerspruchsmöglichkeit hier ergänzen}}</span></p>
         <h2>Kontaktaufnahme und Anfrageformular</h2>
         <p>Im Rahmen der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder E-Mail) werden personenbezogene Daten erhoben. Welche Daten im Falle eines Kontaktformulars erhoben werden, ist aus dem jeweiligen Kontaktformular ersichtlich. Diese Daten werden ausschließlich zum Zweck der Beantwortung Ihres Anliegens bzw. für die Kontaktaufnahme und die damit verbundene technische Administration gespeichert und verwendet. Rechtsgrundlage für die Verarbeitung der Daten ist unser berechtigtes Interesse an der Beantwortung Ihres Anliegens gemäß Art. 6 Abs. 1 lit. f DS-GVO. Zielt Ihre Kontaktierung auf den Abschluss eines Vertrages ab, so ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit. b DS-GVO. Ihre Daten werden nach abschließender Bearbeitung Ihrer Anfrage gelöscht, dies ist der Fall, wenn sich aus den Umständen entnehmen lässt, dass der betroffene Sachverhalt abschließend geklärt ist und sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
-        <p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Jahresumsatz, Unternehmensgröße, Tätigkeitsbereich, Branche, Anliegen, Unternehmen, Name, E-Mail-Adresse und optional Telefonnummer) verschlüsselt an den Formulardienst Web3Forms übertragen und von dort als E-Mail an info@bettina-angerer.de weitergeleitet. Wir verwenden die Daten ausschließlich zur Bearbeitung Ihrer Anfrage. <span class="placeholder">{{Anbieter von Web3Forms mit Anschrift, Ort der Verarbeitung, Speicherdauer beim Anbieter, Vertrag zur Auftragsverarbeitung bzw. Grundlage für eine Übermittlung in Drittländer}}</span> Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Anbahnung eines Vertrags) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DS-GVO.</p>
-        <p>Ist der Versand über Web3Forms nicht möglich, bereitet das Formular stattdessen eine E-Mail in Ihrem eigenen E-Mail-Programm vor, die Sie selbst absenden.</p>
+        <p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Jahresumsatz, Unternehmensgröße, Tätigkeitsbereich, Branche, Anliegen, Unternehmen, Name, E-Mail-Adresse und optional Telefonnummer) verschlüsselt an unseren Webserver in Deutschland übertragen und von dort als E-Mail an info@bettina-angerer.de weitergeleitet. Wir verwenden die Daten ausschließlich zur Bearbeitung Ihrer Anfrage. <span class="placeholder">{{Ob und wie lange der Server die Angaben speichert, Hinweis auf den Vertrag zur Auftragsverarbeitung mit dem Hoster}}</span> Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Anbahnung eines Vertrags) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DS-GVO.</p>
+        <p>Ist der Versand über den Server nicht möglich, bereitet das Formular stattdessen eine E-Mail in Ihrem eigenen E-Mail-Programm vor, die Sie selbst absenden.</p>
         <h2>Ihre Rechte als betroffene Person</h2>
         <h3>Recht auf Bestätigung</h3>
         <p>Sie haben das Recht, von uns eine Bestätigung darüber zu verlangen, ob Sie betreffende personenbezogene Daten verarbeitet werden</p>
@@ -185,8 +185,7 @@
   </main>
 
   <dialog class="wizard" id="wizard" aria-labelledby="wizard-label">
-    <form id="enquiry-form" action="https://api.web3forms.com/submit" method="post" novalidate>
-      <input type="hidden" name="access_key" value="55a1785e-767b-4d86-84aa-a58ed0b1a1b8">
+    <form id="enquiry-form" action="../api/anfrage" method="post" novalidate>
       <header class="wizard-head">
         <p class="wizard-title" id="wizard-label">Erstgespräch anfragen</p>
         <button class="wizard-close" type="button" data-close-wizard aria-label="Fenster schließen"><span></span><span></span></button>
@@ -274,7 +273,7 @@
             </div>
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <div data-check>
               <label class="check">
