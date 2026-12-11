@@ -9,8 +9,8 @@ Statische Website für Angerer Consulting (Bettina Angerer und Marvin Angerer). 
 - `partials/` enthält wiederkehrende Teile (Symbole, Anfragefenster, Logo-Varianten).
 - `content/legal/` enthält die Rechtstexte der bisherigen Website als Quelle.
 - `assets/` enthält Styles, Skript, Schriften und Bilder. Alles liegt auf dem eigenen Server, es wird nichts von fremden Servern geladen.
-- `api/anfrage.js` verschickt das Anfrageformular als E-Mail (Vercel-Funktion, Region Frankfurt).
-- `vercel.json` enthält die 301-Weiterleitungen der alten WordPress-Seite und Sicherheits-Header.
+- Das Anfrageformular verschickt über Web3Forms (web3forms.com), es braucht keinen eigenen Server. Der Zugangsschlüssel steht in `partials/wizard.html`.
+- `vercel.json` enthält die 301-Weiterleitungen der alten WordPress-Seite und Sicherheits-Header. `build.py` erzeugt daraus `.htaccess` für einen Apache-Server.
 - `.github/workflows/build.yml` baut die Seiten automatisch neu, sobald `content/`, `partials/` oder `build.py` geändert werden.
 - `.pages.yml` ist die Einrichtung für das Redaktionssystem Pages CMS.
 
@@ -51,20 +51,18 @@ Startseite (mit allen Leistungen in kurzer Form), Über uns, Kontakt, Impressum,
 
 ## Anfrageformular
 
-1. Normalfall: Der Browser schickt die Angaben an `/api/anfrage`. Die Funktion verschickt sie über das E-Mail-Postfach von Bettina an `info@bettina-angerer.de`. Nichts wird gespeichert.
-2. Ersatzweg: Antwortet der Server nicht (z. B. auf GitHub Pages, oder solange in Vercel noch kein Postfach eingetragen ist), öffnet sich das E-Mail-Programm, und der Text lässt sich kopieren.
+1. Normalfall: Der Browser schickt die Angaben an Web3Forms (`api.web3forms.com`), Web3Forms leitet sie als E-Mail an die Adresse weiter, mit der der Zugangsschlüssel angelegt wurde. Antworten gehen direkt an die Absenderin oder den Absender.
+2. Ersatzweg: Antwortet Web3Forms nicht, öffnet sich das E-Mail-Programm mit `info@bettina-angerer.de` (`CONTACT_EMAIL` in `assets/js/main.js`), und der Text lässt sich kopieren.
 
-In Vercel unter Settings > Environment Variables eintragen:
+Der Zugangsschlüssel (`access_key` in `partials/wizard.html`) darf öffentlich sein. Kostenloser Tarif: 250 Anfragen im Monat.
 
-| Variable | Beispiel |
-| --- | --- |
-| `SMTP_HOST` | Mailserver des E-Mail-Anbieters |
-| `SMTP_PORT` | `465` (oder `587`) |
-| `SMTP_USER` / `SMTP_PASS` | Zugang zu einem Postfach der Domain, am besten ein eigenes wie `website@bettina-angerer.de` |
-| `MAIL_TO` | `info@bettina-angerer.de` |
-| `MAIL_FROM` | `website@bettina-angerer.de` |
+## Auf einen eigenen Hoster übertragen
 
-Außerdem in `assets/js/main.js` `CONTACT_EMAIL` von der Testadresse auf `info@bettina-angerer.de` stellen und eine echte Testanfrage schicken.
+Hochgeladen werden nur die fertigen Seiten, in das Hauptverzeichnis der Domain:
+
+    zip -r website.zip index.html 404.html robots.txt sitemap.xml .htaccess assets ueber-uns kontakt impressum datenschutz datenverarbeitung
+
+`.htaccess` wirkt nur auf einem Apache-Server. Auf anderen Servern die Weiterleitungen aus `vercel.json` dort einrichten.
 
 ## Weiterleitungen der alten Seite
 

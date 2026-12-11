@@ -1,0 +1,35 @@
+# Erzeugt von build.py aus vercel.json. Nicht von Hand ändern.
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Adressen der alten WordPress-Seite
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^projektstrategie/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^service-engineering/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^unternehmensnachfolge/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^versteckte-steuererhoehung-durch-kurzarbeitergeld/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^marketing-und-vertrieb/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^dienstleistungen/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^bildungsallianz/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^bvmw/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^unterstuetzung-oberfranken-regio-bayreuth-stadt/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^kontaktdaten/?$ /kontakt/ [R=301,L]
+RewriteRule ^die-zeit-wird-knapp/?$ / [R=301,L]
+RewriteRule ^ueber-mich/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^ueber-bettina/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^engagement/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^leistungen/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^leistungen/.*/?$ /#leistungen [R=301,L,NE]
+RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(?:post|page|category|post_tag|author)-sitemap\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.woff2$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

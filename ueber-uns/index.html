@@ -204,7 +204,8 @@
   </main>
 
   <dialog class="wizard" id="wizard" aria-labelledby="wizard-label">
-    <form id="enquiry-form" action="../api/anfrage" method="post" novalidate>
+    <form id="enquiry-form" action="https://api.web3forms.com/submit" method="post" novalidate>
+      <input type="hidden" name="access_key" value="55a1785e-767b-4d86-84aa-a58ed0b1a1b8">
       <header class="wizard-head">
         <p class="wizard-title" id="wizard-label">Erstgespräch anfragen</p>
         <button class="wizard-close" type="button" data-close-wizard aria-label="Fenster schließen"><span></span><span></span></button>
@@ -292,7 +293,7 @@
             </div>
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" name="botcheck" type="text" tabindex="-1" autocomplete="off">
             </div>
             <div data-check>
               <label class="check">

@@ -717,8 +717,8 @@ legal_page("datenschutz", "Datenschutz", f'''        <h1>Datenschutzerklärung</
         <p>Derzeit wird kein Werkzeug zur Webanalyse eingesetzt. <span class="placeholder">{{{{Falls ein Analysewerkzeug eingeführt wird: Anbieter, Zweck, Rechtsgrundlage, Speicherdauer und Widerspruchsmöglichkeit hier ergänzen}}}}</span></p>
         <h2>Kontaktaufnahme und Anfrageformular</h2>
         <p>{esc(ds[i_contact + 1])}</p>
-        <p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Jahresumsatz, Unternehmensgröße, Tätigkeitsbereich, Branche, Anliegen, Unternehmen, Name, E-Mail-Adresse und optional Telefonnummer) verschlüsselt an eine Funktion unseres Hosting-Anbieters übertragen und von dort über unser E-Mail-Postfach an {ORG["email"]} weitergeleitet. Die Daten werden dabei nicht gespeichert und ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Anbahnung eines Vertrags) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DS-GVO.</p>
-        <p>Ist der Versand über den Server nicht möglich, bereitet das Formular stattdessen eine E-Mail in Ihrem eigenen E-Mail-Programm vor, die Sie selbst absenden.</p>
+        <p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Jahresumsatz, Unternehmensgröße, Tätigkeitsbereich, Branche, Anliegen, Unternehmen, Name, E-Mail-Adresse und optional Telefonnummer) verschlüsselt an den Formulardienst Web3Forms übertragen und von dort als E-Mail an {ORG["email"]} weitergeleitet. Wir verwenden die Daten ausschließlich zur Bearbeitung Ihrer Anfrage. <span class="placeholder">{{{{Anbieter von Web3Forms mit Anschrift, Ort der Verarbeitung, Speicherdauer beim Anbieter, Vertrag zur Auftragsverarbeitung bzw. Grundlage für eine Übermittlung in Drittländer}}}}</span> Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Anbahnung eines Vertrags) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DS-GVO.</p>
+        <p>Ist der Versand über Web3Forms nicht möglich, bereitet das Formular stattdessen eine E-Mail in Ihrem eigenen E-Mail-Programm vor, die Sie selbst absenden.</p>
         {ds_block(i_rights, i_stand - 1)}
         <h2>Aktualität und Änderung der Datenschutzerklärung</h2>
         <p>Stand: November 2026.</p>
@@ -780,6 +780,25 @@ for u in urls:
     p = prio.get(u, "0.8" if u.startswith("leistungen/") else "0.3")
     sm += f"  <url><loc>{SITE}/{u}</loc><lastmod>{date.today().isoformat()}</lastmod><priority>{p}</priority></url>\n"
 (ROOT / "sitemap.xml").write_text(sm + "</urlset>\n")
+# .htaccess für einen Apache-Server (eigener Hoster): Weiterleitungen und Header wie in vercel.json.
+def htaccess_rule(r):
+    src, dst = r["source"].lstrip("/"), r["destination"]
+    pat = src.replace(".", r"\.").replace(":slug*", ".*")
+    pat = re.sub(r":kind\(([^)]*)\)", r"(?:\1)", pat)
+    tail = "" if pat.endswith(r"\.xml") else "/?"
+    return f"RewriteRule ^{pat}{tail}$ {dst} [R=301,L{',NE' if '#' in dst else ''}]"
+
+
+vercel = json.loads((ROOT / "vercel.json").read_text())
+ht = ["# Erzeugt von build.py aus vercel.json. Nicht von Hand ändern.",
+      "ErrorDocument 404 /404.html", "DirectoryIndex index.html", "",
+      "# Adressen der alten WordPress-Seite", "<IfModule mod_rewrite.c>", "RewriteEngine On"]
+ht += [htaccess_rule(r) for r in vercel["redirects"]]
+ht += ["</IfModule>", "", "<IfModule mod_headers.c>"]
+ht += [f'Header always set {h["key"]} "{h["value"]}"' for h in vercel["headers"][0]["headers"]]
+ht += ['<FilesMatch "\\.woff2$">', '  Header set Cache-Control "public, max-age=31536000, immutable"', "</FilesMatch>", "</IfModule>", ""]
+(ROOT / ".htaccess").write_text("\n".join(ht))
+
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("Seiten:", len(urls) + 1)
 for u in urls:
